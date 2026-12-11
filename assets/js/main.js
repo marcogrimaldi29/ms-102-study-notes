@@ -296,22 +296,27 @@
   function mermaidTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "neutral";
   }
+  var mermaidSourceCache = new WeakMap();
   function renderMermaid(reRender) {
     if (!window.mermaid) return;
     var nodes = document.querySelectorAll(".mermaid");
     if (!nodes.length) return;
     // Keep each diagram's original markup so a theme switch can redraw it. It has to be
     // the markup, not textContent: the browser parses <br/> in labels into elements,
-    // and textContent would drop them. The markup comes from this site's own pages.
+    // and textContent would drop them. Cache trusted initial markup in memory instead of
+    // round-tripping through DOM attributes.
     if (reRender) {
       nodes.forEach(function (n) {
-        if (n.hasAttribute("data-src")) {
+        var src = mermaidSourceCache.get(n);
+        if (typeof src === "string") {
           n.removeAttribute("data-processed");
-          n.innerHTML = n.getAttribute("data-src");
+          n.innerHTML = src;
         }
       });
     } else {
-      nodes.forEach(function (n) { if (!n.hasAttribute("data-src")) n.setAttribute("data-src", n.innerHTML.trim()); });
+      nodes.forEach(function (n) {
+        if (!mermaidSourceCache.has(n)) mermaidSourceCache.set(n, n.innerHTML.trim());
+      });
     }
     window.mermaid.initialize({
       // "strict" encodes HTML in labels (except <br/>) and turns off click handlers;
