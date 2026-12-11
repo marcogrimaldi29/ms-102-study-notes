@@ -300,18 +300,23 @@
     if (!window.mermaid) return;
     var nodes = document.querySelectorAll(".mermaid");
     if (!nodes.length) return;
+    // Keep each diagram's original markup so a theme switch can redraw it. It has to be
+    // the markup, not textContent: the browser parses <br/> in labels into elements,
+    // and textContent would drop them. The markup comes from this site's own pages.
     if (reRender) {
       nodes.forEach(function (n) {
-        if (n.getAttribute("data-src")) {
+        if (n.hasAttribute("data-src")) {
           n.removeAttribute("data-processed");
-          n.textContent = n.getAttribute("data-src") || "";
+          n.innerHTML = n.getAttribute("data-src");
         }
       });
     } else {
-      nodes.forEach(function (n) { if (!n.getAttribute("data-src")) n.setAttribute("data-src", n.textContent.trim()); });
+      nodes.forEach(function (n) { if (!n.hasAttribute("data-src")) n.setAttribute("data-src", n.innerHTML.trim()); });
     }
     window.mermaid.initialize({
-      startOnLoad: false, theme: mermaidTheme(), securityLevel: "loose",
+      // "strict" encodes HTML in labels (except <br/>) and turns off click handlers;
+      // the diagrams here only use line breaks.
+      startOnLoad: false, theme: mermaidTheme(), securityLevel: "strict",
       fontFamily: '"Segoe UI", system-ui, sans-serif',
       flowchart: { curve: "basis", useMaxWidth: true }
     });
@@ -335,8 +340,14 @@
   }
   function loadMermaid() {
     if (!document.querySelector(".mermaid")) return;
+    // Pinned to an exact version with Subresource Integrity, so the browser refuses
+    // the script if the CDN ever serves different bytes. To upgrade, change both
+    // the version and the hash (sha384 of dist/mermaid.min.js, base64).
     var s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js";
+    s.src = "https://cdn.jsdelivr.net/npm/mermaid@10.9.8/dist/mermaid.min.js";
+    s.integrity = "sha384-N3QqR/7q+xm3BGX+CBbNI8AUmRRqcsDzToy+0z1NLDI0QmTKW8zvwLvqulJgk3dP";
+    s.crossOrigin = "anonymous";
+    s.onerror = function () { console.warn("mermaid: script failed to load or failed its integrity check"); };
     s.onload = function () { renderMermaid(false); };
     document.head.appendChild(s);
   }

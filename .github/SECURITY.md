@@ -47,4 +47,4 @@ If you can't use GitHub, send me a private message on [LinkedIn](https://www.lin
 
 I maintain this repo on my own, so responses are best effort. I'll confirm I've received your report, keep you posted in the private report while I look into it, and let you know when it's fixed. If you'd like to be credited, say so and I'll credit you in the security advisory or the fix.
 
-Dependabot alerts and security updates are turned on for all my repositories, and that includes this one. The site has no package manifest, so here they cover the GitHub Actions used by the deploy workflow. The Mermaid script loaded from the CDN isn't tracked by Dependabot, so a report about it is especially welcome.
+Dependabot alerts and security updates are turned on for all my repositories, and that includes this one. The site has no package manifest, so here they cover the GitHub Actions used by the deploy workflow. The Mermaid script loaded from the CDN is pinned to an exact version with an integrity check, but Dependabot doesn't track it, so a report about it is especially welcome.
