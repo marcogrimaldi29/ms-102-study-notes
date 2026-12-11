@@ -41,9 +41,16 @@
     document.documentElement.setAttribute("data-theme", t);
     try { localStorage.setItem("ms102-theme", t); } catch (e) {}
     var btn = document.getElementById("theme-btn");
-    if (btn) btn.textContent = t === "dark" ? "☀️" : "🌙";
+    if (btn) setThemeButton(btn, t);
     // re-render mermaid for theme change
     if (window.__mermaidReady) renderMermaid(true);
+  }
+  // The button shows the theme it switches to, and its name says so.
+  function setThemeButton(btn, t) {
+    var next = t === "dark" ? "light" : "dark";
+    btn.innerHTML = '<span aria-hidden="true">' + (t === "dark" ? "☀️" : "🌙") + "</span>";
+    btn.setAttribute("aria-label", "Switch to " + next + " theme");
+    btn.setAttribute("title", "Switch to " + next + " theme");
   }
   function initTheme() {
     var saved;
@@ -57,26 +64,50 @@
     var current = document.body.getAttribute("data-page") || "home";
     var nav = PAGES.map(function (p) {
       var active = p.id === current ? " active" : "";
-      return '<a class="' + active.trim() + '" href="' + pageHref(p.href) + '">' + p.label + "</a>";
+      return '<a class="' + active.trim() + '" href="' + pageHref(p.href) + '"' + (active ? ' aria-current="page"' : "") + ">" + p.label + "</a>";
     }).join("");
 
     var header = document.createElement("header");
     header.className = "site-header";
     header.innerHTML =
-      '<button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>' +
+      '<button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="top-nav"><span aria-hidden="true">☰</span></button>' +
       '<a class="brand" href="' + pageHref("") + '">' +
-        '<img src="' + ROOT + 'assets/images/site-mark-no-bg.png" alt="logo">' +
+        '<img src="' + ROOT + 'assets/images/site-mark-no-bg.png" alt="">' +
         '<span><span class="brand-full">MS-102 </span>Study Notes</span>' +
       "</a>" +
-      '<nav class="top-nav" id="top-nav">' + nav + "</nav>" +
+      '<nav class="top-nav" id="top-nav" aria-label="Main">' + nav + "</nav>" +
       '<div class="header-tools">' +
-        '<a class="ghub-link" href="https://github.com/marcogrimaldi29/ms-102-study-notes/" target="_blank" rel="noopener" title="Star on GitHub">★ <span>on</span> <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>' +
+        '<a class="ghub-link" href="https://github.com/marcogrimaldi29/ms-102-study-notes/" target="_blank" rel="noopener" title="Star this repository on GitHub"><span aria-hidden="true">★</span> <span class="ghub-on" aria-hidden="true">on</span> <span class="visually-hidden">Star this repository on GitHub</span><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>' +
       "</div>";
     document.body.insertBefore(header, document.body.firstChild);
 
+    // Skip link: the first thing a keyboard user reaches on every page.
+    var main = document.querySelector("main");
+    if (main) {
+      if (!main.id) main.id = "main";
+      if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+      var skip = document.createElement("a");
+      skip.className = "skip-link";
+      skip.href = "#" + main.id;
+      skip.textContent = "Skip to content";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+
     var toggle = document.getElementById("nav-toggle");
+    var topNav = document.getElementById("top-nav");
+    function setMenu(open) {
+      topNav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
     toggle.addEventListener("click", function () {
-      document.getElementById("top-nav").classList.toggle("open");
+      setMenu(!topNav.classList.contains("open"));
+    });
+    // Esc closes the menu and returns focus to its button.
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && topNav.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
+      }
     });
   }
 
@@ -89,9 +120,9 @@
     var header = document.querySelector(".site-header");
     if (!header) return;
     var retired = Date.now() >= RETIREMENT_UTC;
-    var bar = document.createElement("div");
+    var bar = document.createElement("aside");
     bar.className = "retire-banner";
-    bar.setAttribute("role", "note");
+    bar.setAttribute("aria-label", "Exam retirement");
     bar.innerHTML =
       '<span class="rb-icon" aria-hidden="true">📅</span>' +
       "<span>" +
@@ -112,7 +143,7 @@
       '<div class="footer-inner">' +
         '<div class="footer-col footer-col-author">' +
           '<div class="author-card">' +
-            '<img src="' + ROOT + 'assets/images/marcogrimaldi29.jpg" alt="Marco Grimaldi">' +
+            '<img src="' + ROOT + 'assets/images/marcogrimaldi29.jpg" alt="Photo of Marco Grimaldi">' +
             '<div>' +
               '<span class="maintainer-badge">Maintainer</span>' +
               '<div class="ac-name">Marco Grimaldi</div>' +
@@ -134,7 +165,7 @@
           '<div class="issue-note">🐞 <strong>Spotted a mistake?</strong> Microsoft 365 changes fast and products are often renamed, so if something here is wrong or out of date, please <a href="https://github.com/marcogrimaldi29/ms-102-study-notes/issues" target="_blank" rel="noopener">report an issue on GitHub</a>.</div>' +
         "</div>" +
         '<div class="footer-col">' +
-          "<h5>Study Domains</h5>" +
+          "<h2>Study Domains</h2>" +
           '<a href="' + ROOT + 'domain-1-tenant/">1 · Deploy &amp; manage tenant</a>' +
           '<a href="' + ROOT + 'domain-2-identity/">2 · Entra identity &amp; access</a>' +
           '<a href="' + ROOT + 'domain-3-defender/">3 · Defender XDR security</a>' +
@@ -142,7 +173,7 @@
           '<a href="' + ROOT + 'exam-tips/">Exam tips &amp; caveats</a>' +
         "</div>" +
         '<div class="footer-col">' +
-          "<h5>Official Resources</h5>" +
+          "<h2>Official Resources</h2>" +
           '<a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ms-102" target="_blank" rel="noopener">MS-102 Study Guide</a>' +
           '<a href="https://learn.microsoft.com/en-us/training/courses/ms-102t00" target="_blank" rel="noopener">Course MS-102T00-A</a>' +
           '<a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-650" target="_blank" rel="noopener">AB-650 Study Guide (successor)</a>' +
@@ -163,7 +194,8 @@
     var tocNav = document.getElementById("toc-list");
     var content = document.querySelector(".content");
     if (!tocNav || !content) return;
-    var heads = content.querySelectorAll("h2, h3");
+    tocNav.setAttribute("aria-label", "On this page");
+    var heads = content.querySelectorAll("h2, h3:not(.card-title)");
     var ul = document.createElement("ul");
     heads.forEach(function (h) {
       if (!h.id) h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -210,12 +242,19 @@
   // ---------- FLOATING BUTTONS (home + theme + back to top) ----------
   function backToTop() {
     var buttons = [];
+    // The shortcuts sit in one labelled landmark, in the order they appear on
+    // screen (Home, theme, Back to top). They fade in after scrolling, and any
+    // of them also shows as soon as it takes keyboard focus.
+    var shortcuts = document.createElement("nav");
+    shortcuts.className = "page-shortcuts";
+    shortcuts.setAttribute("aria-label", "Page shortcuts");
     var isHome = (document.body.getAttribute("data-page") || "home") === "home";
 
     // Back to top (bottom-most)
     var btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "icon-btn float-btn back-top";
-    btn.innerHTML = "↑";
+    btn.innerHTML = '<span aria-hidden="true">↑</span>';
     btn.setAttribute("aria-label", "Back to top");
     btn.setAttribute("title", "Back to top");
     btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
@@ -224,10 +263,9 @@
     // Theme toggle (middle)
     var theme = document.createElement("button");
     theme.id = "theme-btn";
+    theme.type = "button";
     theme.className = "icon-btn float-btn float-theme";
-    theme.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
-    theme.setAttribute("aria-label", "Toggle theme");
-    theme.setAttribute("title", "Toggle light/dark");
+    setThemeButton(theme, document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
     theme.addEventListener("click", function () {
       var cur = document.documentElement.getAttribute("data-theme");
       applyTheme(cur === "dark" ? "light" : "dark");
@@ -238,14 +276,15 @@
     if (!isHome) {
       var home = document.createElement("a");
       home.className = "icon-btn float-btn float-home";
-      home.innerHTML = "🏠";
+      home.innerHTML = '<span aria-hidden="true">🏠</span>';
       home.href = pageHref("");
-      home.setAttribute("aria-label", "Back to home");
+      home.setAttribute("aria-label", "Home");
       home.setAttribute("title", "Home");
       buttons.push(home);
     }
 
-    buttons.forEach(function (b) { document.body.appendChild(b); });
+    buttons.slice().reverse().forEach(function (b) { shortcuts.appendChild(b); });
+    document.body.appendChild(shortcuts);
 
     window.addEventListener("scroll", function () {
       var show = window.scrollY > 600;
@@ -276,8 +315,23 @@
       fontFamily: '"Segoe UI", system-ui, sans-serif',
       flowchart: { curve: "basis", useMaxWidth: true }
     });
-    try { window.mermaid.run({ nodes: nodes }); } catch (e) { console.warn("mermaid", e); }
+    try {
+      var run = window.mermaid.run({ nodes: nodes });
+      if (run && run.then) run.then(labelDiagrams, labelDiagrams); else labelDiagrams();
+    } catch (e) { console.warn("mermaid", e); }
     window.__mermaidReady = true;
+  }
+  // Each diagram is a <figure> whose <figcaption> sums it up; the rendered SVG
+  // takes that caption as its accessible name.
+  function labelDiagrams() {
+    document.querySelectorAll(".mermaid-wrap").forEach(function (fig, i) {
+      var cap = fig.querySelector(".mm-cap");
+      var svg = fig.querySelector(".mermaid svg");
+      if (!cap || !svg) return;
+      if (!cap.id) cap.id = "diagram-caption-" + (i + 1);
+      svg.setAttribute("aria-labelledby", cap.id);
+    });
+    updateScrollRegions();
   }
   function loadMermaid() {
     if (!document.querySelector(".mermaid")) return;
@@ -286,6 +340,64 @@
     s.onload = function () { renderMermaid(false); };
     document.head.appendChild(s);
   }
+
+  // ---------- SCROLL REGIONS ----------
+  // Tables, code and diagrams that are wider than the screen scroll sideways.
+  // While they do, they take keyboard focus (so the arrow keys can scroll them)
+  // and are announced as a named region; once they fit, that is undone.
+  function regionLabel(el) {
+    if (el.matches("pre.code")) return "Code sample";
+    if (el.matches(".mermaid-wrap")) {
+      var cap = el.querySelector(".mm-cap");
+      return "Diagram: " + (cap ? cap.textContent.trim() : "flowchart");
+    }
+    var th = el.querySelector("thead th");
+    var first = th ? th.textContent.trim() : "";
+    if (!first) {
+      var ths = el.querySelectorAll("thead th");
+      for (var i = 0; i < ths.length && !first; i++) first = ths[i].textContent.trim();
+    }
+    return "Table" + (first ? ": " + first : "");
+  }
+  // The nearest heading above an element, used to tell same-named regions apart.
+  function headingBefore(el) {
+    var found = "";
+    document.querySelectorAll("main h2, main h3").forEach(function (h) {
+      if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) found = h.textContent.trim();
+    });
+    return found;
+  }
+  function updateScrollRegions() {
+    var used = {};
+    document.querySelectorAll(".table-wrap, pre.code, .mermaid-wrap").forEach(function (el) {
+      var scrolls = el.scrollWidth > el.clientWidth + 1;
+      if (scrolls) {
+        // Region labels must be unique: add the section heading, then a number if needed.
+        var label = regionLabel(el);
+        if (used[label]) {
+          var h = headingBefore(el);
+          if (h) label += " (" + h + ")";
+        }
+        var n = 2, base = label;
+        while (used[label]) label = base + " " + n++;
+        used[label] = true;
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "region");
+        el.setAttribute("aria-label", label);
+        el.setAttribute("data-scroll-region", "");
+      } else if (el.hasAttribute("data-scroll-region")) {
+        el.removeAttribute("tabindex");
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
+        el.removeAttribute("data-scroll-region");
+      }
+    });
+  }
+  var scrollRegionTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(scrollRegionTimer);
+    scrollRegionTimer = setTimeout(updateScrollRegions, 150);
+  });
 
   // ---------- UMAMI (cookieless analytics) ----------
   // The website ID is injected at deploy time from the UMAMI_WEBSITE_ID secret
@@ -312,6 +424,7 @@
     buildTOC();
     animateProgress();
     backToTop();
+    updateScrollRegions();
     loadMermaid();
   });
 })();

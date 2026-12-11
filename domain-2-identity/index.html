@@ -26,11 +26,11 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-page="identity">
-  <div class="layout" style="--accent:var(--d2)">
+  <div class="layout" style="--accent:var(--d2);--accent-text:var(--d2-text)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2>On this page</h2><nav id="toc-list"></nav></aside>
 
-    <main class="content">
+    <main class="content" id="main">
       <div class="page-head">
         <div class="kicker">Domain 2 · 25–30%</div>
         <h1>Implement and manage Microsoft Entra identity and access</h1>
@@ -240,7 +240,7 @@ Start-ADSyncSyncCycle -PolicyType Initial</code></pre>
 
       <h3 id="ca-plan">Planning Conditional Access</h3>
       <p>Conditional Access (CA) is the <strong>"if-then" policy engine</strong>: <em>if</em> these signals are present, <em>then</em> enforce these controls. Requires <strong>Entra ID P1</strong>.</p>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   S1[User / group] --> AS{Assignments}
@@ -254,8 +254,8 @@ flowchart LR
   AC -->|Grant w/ conditions| G[Require MFA · compliant device ·<br/>Hybrid join · app protection · ToU]
   AC -->|Session| Z[App-enforced · CAE · sign-in frequency]
         </div>
-        <div class="mm-cap">CA evaluates Assignments (signals) then applies Access controls (grant/block/session).</div>
-      </div>
+        <figcaption class="mm-cap">CA evaluates Assignments (signals) then applies Access controls (grant/block/session).</figcaption>
+      </figure>
       <div class="callout exam">
         <p class="ct-title">Caveat — Block always wins</p>
         <p>If multiple CA policies apply, <strong>an explicit Block beats any Grant</strong>. All <em>grant</em> requirements in a policy must be met. Always exclude <strong>break-glass / emergency access</strong> accounts from CA policies (and from MFA enforcement) to avoid lock-out.</p>

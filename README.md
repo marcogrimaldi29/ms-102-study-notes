@@ -60,6 +60,7 @@ The [home page](https://marcogrimaldi29.com/ms-102-study-notes/#retirement) has 
 - 🧭 Per-page table of contents with scroll tracking
 - 🌗 **Light / dark theme** (Microsoft/Azure-inspired styling, respects your OS preference)
 - 📱 Fully responsive, with a print-friendly layout
+- ♿ Keyboard and screen-reader friendly, aiming for WCAG 2.2 AA ([accessibility statement](.github/ACCESSIBILITY.md))
 
 ### Privacy
 
@@ -69,7 +70,7 @@ The site uses **[Umami](https://umami.is/)** for **cookieless, privacy-respectin
 
 ## 🐞 Spotted a mistake?
 
-Microsoft 365 changes fast and products are often renamed, so if something here is wrong or out of date, please [report an issue](https://github.com/marcogrimaldi29/ms-102-study-notes/issues).
+Microsoft 365 changes fast and products are often renamed, so if something here is wrong or out of date, please [report an issue](https://github.com/marcogrimaldi29/ms-102-study-notes/issues). The [contributing guide](.github/CONTRIBUTING.md) explains what to include and what's out of scope.
 
 ---
 

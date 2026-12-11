@@ -26,11 +26,11 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-page="tenant">
-  <div class="layout" style="--accent:var(--d1)">
+  <div class="layout" style="--accent:var(--d1);--accent-text:var(--d1-text)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2>On this page</h2><nav id="toc-list"></nav></aside>
 
-    <main class="content">
+    <main class="content" id="main">
       <div class="page-head">
         <div class="kicker">Domain 1 · 25–30%</div>
         <h1>Deploy and manage a Microsoft 365 tenant</h1>
@@ -104,7 +104,7 @@
 
       <h3 id="service-health">Monitoring Service Health &amp; notifications</h3>
       <p><strong>Health → Service health</strong> shows the live status of every service (Exchange, Teams, SharePoint, Entra, etc.). Each issue is an <strong>advisory</strong> (limited impact) or an <strong>incident</strong> (broad/critical impact).</p>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   A[Service event detected] --> B{Impact?}
@@ -114,8 +114,8 @@ flowchart LR
   D --> E
   E --> F[Email notifications<br/>to chosen recipients]
         </div>
-        <div class="mm-cap">Service Health displays the issues and health status for your subscriptions; configure email notifications to be alerted.</div>
-      </div>
+        <figcaption class="mm-cap">Service Health displays the issues and health status for your subscriptions; configure email notifications to be alerted.</figcaption>
+      </figure>
       <ul>
         <li><strong>Message center</strong> (separate from Service health) announces upcoming <em>changes</em>, new/planned features and required actions — you can configure weekly digest emails and assign Message center reader role.</li>
         <li>Configure <strong>Service health notifications</strong> (Customize) to email up to 2 addresses per profile when incidents/advisories are posted.</li>
@@ -351,7 +351,7 @@ Import-Csv users.csv | ForEach-Object {
 
       <h3 id="admin-units">Delegation with Administrative Units (AUs)</h3>
       <p>An <strong>administrative unit</strong> scopes an admin's authority to a <em>subset</em> of users/groups/devices (e.g. one region or department). Requires <strong>Entra ID P1</strong> for members; assigning roles scoped to an AU lets, say, a "London Helpdesk Admin" reset passwords only for London users.</p>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart TD
   GA[Global Admin<br/>tenant-wide] --> AU1
@@ -363,8 +363,8 @@ flowchart TD
   AU1 --> U1[Sales users only]
   AU2 --> U2[Europe users only]
         </div>
-        <div class="mm-cap">Administrative units restrict a role assignment to only the members of that unit.</div>
-      </div>
+        <figcaption class="mm-cap">Administrative units restrict a role assignment to only the members of that unit.</figcaption>
+      </figure>
       <ul>
         <li>AU membership can be <strong>assigned</strong> or <strong>dynamic</strong> (rule-based, P1 required).</li>
         <li><strong>Restricted Management AUs</strong> (newer) protect members so that <em>only</em> AU-scoped admins — not tenant-level admins like User Admin — can manage them.</li>
@@ -384,7 +384,7 @@ flowchart TD
           </tbody>
         </table>
       </div>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   E[Eligible assignment] --> R[User requests activation]
@@ -395,8 +395,8 @@ flowchart LR
   AP --> A
   A --> X[Auto-expires →<br/>back to eligible]
         </div>
-        <div class="mm-cap">PIM just-in-time flow: eligible → request → satisfy requirements → time-bound active → auto-expire.</div>
-      </div>
+        <figcaption class="mm-cap">PIM just-in-time flow: eligible → request → satisfy requirements → time-bound active → auto-expire.</figcaption>
+      </figure>
       <p><strong>Per-role settings</strong> (Role settings): max activation duration, require MFA on activation, require justification/ticket, require approval (and approvers), and activation/assignment notifications. <strong>Access reviews</strong> periodically re-attest eligibility.</p>
       <div class="callout exam">
         <p class="ct-title">Caveat — licence editions to memorize</p>

@@ -26,11 +26,11 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-page="purview">
-  <div class="layout" style="--accent:var(--d4)">
+  <div class="layout" style="--accent:var(--d4);--accent-text:var(--d4-text)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2>On this page</h2><nav id="toc-list"></nav></aside>
 
-    <main class="content">
+    <main class="content" id="main">
       <div class="page-head">
         <div class="kicker">Domain 4 · 10–15%</div>
         <h1>Manage compliance using Microsoft Purview</h1>
@@ -49,7 +49,7 @@
       <!-- ============================================================= -->
       <h2 id="info-protection"><span class="num">4.1</span> Information protection &amp; data lifecycle</h2>
       <p>Microsoft frames information protection as a four-stage cycle — recognize which feature serves which stage:</p>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   K[Know your data<br/>SITs · classifiers · Content explorer] --> P[Protect your data<br/>sensitivity labels · encryption · DLP]
@@ -57,8 +57,8 @@ flowchart LR
   G --> M[Monitor<br/>Activity explorer · alerts · reports]
   M --> K
         </div>
-        <div class="mm-cap">Know → Protect → Govern → Monitor: the Microsoft Purview information-protection lifecycle.</div>
-      </div>
+        <figcaption class="mm-cap">Know → Protect → Govern → Monitor: the Microsoft Purview information-protection lifecycle.</figcaption>
+      </figure>
 
       <h3 id="data-classification">Data classification — how Purview finds sensitive data</h3>
       <div class="table-wrap">
@@ -93,7 +93,7 @@ flowchart LR
       <p>Retention answers <em>"keep this for X, then delete (or review)"</em> and <em>"don't delete before X"</em>.</p>
       <div class="table-wrap">
         <table class="tbl t-teal">
-          <thead><tr><th></th><th>Retention policy</th><th>Retention label</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Retention policy</th><th>Retention label</th></tr></thead>
           <tbody>
             <tr><td>Scope</td><td>Applied <strong>at container level</strong> (whole mailbox, site, Teams, etc.)</td><td>Applied <strong>at item level</strong> (specific doc/email)</td></tr>
             <tr><td>Applied how</td><td>Auto, location-wide</td><td>Manually by users, auto (by SIT/keyword/trainable), or default for a library</td></tr>
@@ -122,7 +122,7 @@ flowchart LR
 
       <h3 id="sensitivity-labels">Sensitivity labels &amp; label policies</h3>
       <p>Sensitivity labels <strong>classify and protect</strong> content/containers. A label can apply: <strong>encryption</strong>, content marking (header/footer/watermark), and access/scope controls. Labels are <strong>persistent</strong> and travel with the file.</p>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   C[Create labels<br/>Public · Internal · Confidential · Highly Confidential] --> S[Set protection:<br/>encryption · marking · container settings]
@@ -132,8 +132,8 @@ flowchart LR
   A -->|Auto / recommended| AI[Match SIT / classifier]
   A -->|Default| D[Default label on docs/sites]
         </div>
-        <div class="mm-cap">Labels are created, optionally protect content, then published to users via a label policy.</div>
-      </div>
+        <figcaption class="mm-cap">Labels are created, optionally protect content, then published to users via a label policy.</figcaption>
+      </figure>
       <ul>
         <li>Label <strong>order = priority</strong>: the label lowest in the list is the most restrictive/highest sensitivity.</li>
         <li>Labels can be scoped to <strong>files &amp; emails</strong>, <strong>groups &amp; sites</strong> (container protection — privacy, external sharing, unmanaged-device access for Teams/SharePoint/M365 Groups), <strong>schematized data assets</strong>, and <strong>Power BI</strong>.</li>
