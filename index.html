@@ -29,7 +29,7 @@
 </head>
 <body data-page="home">
 
-  <div class="page-wide">
+  <main class="page-wide" id="main">
 
     <section class="hero">
       <span class="eyebrow">Microsoft Certification · Exam MS-102</span>
@@ -57,19 +57,19 @@
 
     <div class="card">
       <div class="weight-list">
-        <div class="weight-row" style="--accent:var(--d1)">
+        <div class="weight-row" style="--accent:var(--d1);--accent-text:var(--d1-text)">
           <div class="wr-top"><span class="wr-name">1 · Deploy and manage a Microsoft 365 tenant</span><span class="wr-pct">25–30%</span></div>
           <div class="progress"><span data-pct="27"></span></div>
         </div>
-        <div class="weight-row" style="--accent:var(--d2)">
+        <div class="weight-row" style="--accent:var(--d2);--accent-text:var(--d2-text)">
           <div class="wr-top"><span class="wr-name">2 · Implement and manage Microsoft Entra identity and access</span><span class="wr-pct">25–30%</span></div>
           <div class="progress"><span data-pct="27"></span></div>
         </div>
-        <div class="weight-row" style="--accent:var(--d3)">
+        <div class="weight-row" style="--accent:var(--d3);--accent-text:var(--d3-text)">
           <div class="wr-top"><span class="wr-name">3 · Manage security and threats using Microsoft Defender XDR</span><span class="wr-pct">30–35%</span></div>
           <div class="progress"><span data-pct="32"></span></div>
         </div>
-        <div class="weight-row" style="--accent:var(--d4)">
+        <div class="weight-row" style="--accent:var(--d4);--accent-text:var(--d4-text)">
           <div class="wr-top"><span class="wr-name">4 · Manage compliance using Microsoft Purview</span><span class="wr-pct">10–15%</span></div>
           <div class="progress"><span data-pct="13"></span></div>
         </div>
@@ -78,25 +78,25 @@
 
     <h2 class="content" style="border:0;margin-bottom:6px">Study domains</h2>
     <div class="card-grid">
-      <a class="nav-card" href="domain-1-tenant/" style="--accent:var(--d1)">
+      <a class="nav-card" href="domain-1-tenant/" style="--accent:var(--d1);--accent-text:var(--d1-text)">
         <span class="nc-badge">Domain 1 · 25–30%</span>
         <h3>Deploy &amp; manage a M365 tenant</h3>
         <p>Tenant creation, domains, org settings, Service Health, M365 Backup, users &amp; groups, licensing, roles, administrative units and PIM.</p>
         <span class="nc-foot">Start here →</span>
       </a>
-      <a class="nav-card" href="domain-2-identity/" style="--accent:var(--d2)">
+      <a class="nav-card" href="domain-2-identity/" style="--accent:var(--d2);--accent-text:var(--d2-text)">
         <span class="nc-badge">Domain 2 · 25–30%</span>
         <h3>Microsoft Entra identity &amp; access</h3>
         <p>Directory sync (Entra Connect / Cloud Sync), authentication methods, SSPR, Password Protection, Identity Protection, Conditional Access &amp; MFA.</p>
         <span class="nc-foot">Explore →</span>
       </a>
-      <a class="nav-card" href="domain-3-defender/" style="--accent:var(--d3)">
+      <a class="nav-card" href="domain-3-defender/" style="--accent:var(--d3);--accent-text:var(--d3-text)">
         <span class="nc-badge">Domain 3 · 30–35%</span>
         <h3>Security with Defender XDR</h3>
         <p>Secure Score &amp; Exposure Management, incidents &amp; advanced hunting, Defender for Office 365, for Endpoint, and for Cloud Apps.</p>
         <span class="nc-foot">Explore →</span>
       </a>
-      <a class="nav-card" href="domain-4-purview/" style="--accent:var(--d4)">
+      <a class="nav-card" href="domain-4-purview/" style="--accent:var(--d4);--accent-text:var(--d4-text)">
         <span class="nc-badge">Domain 4 · 10–15%</span>
         <h3>Compliance with Purview</h3>
         <p>Sensitive info types, retention, sensitivity labels, Content/Activity explorer, and Data Loss Prevention (DLP) including Endpoint DLP.</p>
@@ -119,7 +119,7 @@
       <p>Microsoft's <a href="https://techcommunity.microsoft.com/blog/skills-hub-blog/microsoft-credentials-roundup-june-2026/4528350" target="_blank" rel="noopener">June 2026 credentials roundup</a> names <strong>Exam AB-650: Administering Microsoft 365 and AI Services</strong> as the replacement for MS-102. Passing AB-650 earns <a href="https://learn.microsoft.com/en-us/credentials/certifications/ai-services-administrator-associate/" target="_blank" rel="noopener">Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate</a>. No other exam or certification is listed as an MS-102 replacement.</p>
       <div class="table-wrap">
         <table class="tbl t-slate">
-          <thead><tr><th></th><th>MS-102 (retiring)</th><th>AB-650 (successor)</th></tr></thead>
+          <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>MS-102 (retiring)</th><th>AB-650 (successor)</th></tr></thead>
           <tbody>
             <tr><td>Certification</td><td>Microsoft 365 Certified: Administrator Expert</td><td>Microsoft 365 Certified: Microsoft 365 and AI Services Administrator Associate</td></tr>
             <tr><td>Level</td><td><span class="pill p-purple">Expert</span> Also requires one of the prerequisite associate certifications</td><td><span class="pill p-blue">Associate</span> Earned by passing AB-650</td></tr>
@@ -166,7 +166,7 @@
       <p>These notes are an independent study aid for <strong>learning purposes only</strong> and are not affiliated with or endorsed by Microsoft. Microsoft constantly renames and re-scopes products — <strong>always verify every detail against the official Microsoft documentation</strong> linked throughout before relying on it.</p>
     </div>
 
-  </div>
+  </main>
 
   <script src="assets/js/main.js"></script>
 </body>

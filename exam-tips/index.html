@@ -26,12 +26,12 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-page="tips">
-  <div class="layout" style="--accent:var(--ms-amber)">
+  <div class="layout" style="--accent:var(--ms-amber);--accent-text:var(--ms-amber-text)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2>On this page</h2><nav id="toc-list"></nav></aside>
 
-    <main class="content">
-      <div class="page-head" style="--accent:#b8860b">
+    <main class="content" id="main">
+      <div class="page-head" style="--accent:#b8860b;--accent-text:var(--ms-amber-text)">
         <div class="kicker">Final review</div>
         <h1>Exam tips &amp; high-yield caveats</h1>
         <p>The traps, licence boundaries and "which tool" distinctions MS-102 loves to test. Skim this the night before — it stitches the four domains into the decisions the exam actually asks you to make.</p>
@@ -109,19 +109,19 @@
       <h2 id="conflict-rules">Conflict-resolution rules to memorise</h2>
       <div class="card-grid">
         <div class="card">
-          <h4 style="margin-top:0">Conditional Access</h4>
+          <h3 class="card-title">Conditional Access</h3>
           <p>All policies are evaluated; <strong>explicit Block overrides any Grant</strong>. Within a grant, "require all" = AND, "require one" = OR. Always exclude break-glass accounts.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">Retention (in order)</h4>
+          <h3 class="card-title">Retention (in order)</h3>
           <p>1) <strong>Retain &gt; delete</strong> · 2) <strong>longest retention wins</strong> · 3) <strong>explicit label &gt; implicit policy</strong> · 4) <strong>shortest deletion wins</strong>.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">Threat policy precedence</h4>
+          <h3 class="card-title">Threat policy precedence</h3>
           <p><strong>Strict preset &gt; Standard preset &gt; custom (by priority number) &gt; Built-in/Default.</strong> Lower priority number = applied first.</p>
         </div>
         <div class="card">
-          <h4 style="margin-top:0">Sensitivity label order</h4>
+          <h3 class="card-title">Sensitivity label order</h3>
           <p>Label <strong>lower in the list = higher sensitivity / priority</strong>. One sensitivity + one retention label can coexist on an item.</p>
         </div>
       </div>

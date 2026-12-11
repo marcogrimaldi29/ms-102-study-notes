@@ -26,11 +26,11 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body data-page="defender">
-  <div class="layout" style="--accent:var(--d3)">
+  <div class="layout" style="--accent:var(--d3);--accent-text:var(--d3-text)">
 
-    <aside class="toc"><h4>On this page</h4><nav id="toc-list"></nav></aside>
+    <aside class="toc"><h2>On this page</h2><nav id="toc-list"></nav></aside>
 
-    <main class="content">
+    <main class="content" id="main">
       <div class="page-head">
         <div class="kicker">Domain 3 · 30–35% — heaviest domain</div>
         <h1>Manage security and threats using Microsoft Defender XDR</h1>
@@ -38,8 +38,8 @@
       </div>
 
       <div class="card">
-        <strong>Defender XDR is the umbrella over four workload products:</strong>
-        <div class="mermaid-wrap" style="border:0;box-shadow:none;padding:8px 0;margin:10px 0 0">
+        <figure class="mermaid-wrap" style="border:0;box-shadow:none;padding:0;margin:0">
+          <figcaption class="mm-cap mm-lead">Defender XDR is the umbrella over four workload products:</figcaption>
           <div class="mermaid">
 flowchart TD
   XDR[Microsoft Defender XDR<br/>security.microsoft.com] --> O[Defender for Office 365<br/>email &amp; collaboration]
@@ -51,7 +51,7 @@ flowchart TD
   I --> INC
   CA --> INC
           </div>
-        </div>
+        </figure>
       </div>
 
       <div class="table-wrap">
@@ -104,7 +104,7 @@ flowchart TD
 
       <h3 id="incidents">Incidents &amp; alerts</h3>
       <p>An <strong>alert</strong> is a single detection; an <strong>incident</strong> is the aggregation of <em>all related alerts + affected assets (devices, users, mailboxes, apps)</em> into one attack story. Defender XDR correlates automatically across products, so one click shows the full kill chain. Manage in <strong>security.microsoft.com → Incidents &amp; alerts</strong>.</p>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   A1[Alert: phishing email<br/>Defender for O365] --> INC((Incident))
@@ -115,8 +115,8 @@ flowchart LR
   INC --> STORY[Attack story &amp; graph]
   INC --> RESP[Respond: assign · classify · remediate]
         </div>
-        <div class="mm-cap">Correlation: alerts from multiple products roll up into one incident with a shared attack story.</div>
-      </div>
+        <figcaption class="mm-cap">Correlation: alerts from multiple products roll up into one incident with a shared attack story.</figcaption>
+      </figure>
       <p><strong>Incident management workflow:</strong></p>
       <ul>
         <li><strong>Triage</strong> by severity (High / Medium / Low / Informational), <strong>assign</strong> ownership, set status (<em>Active → In progress → Resolved</em>), add <strong>tags</strong> and comments.</li>
@@ -205,7 +205,7 @@ DeviceProcessEvents
           </tbody>
         </table>
       </div>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   M[Inbound email] --> C[Connection filter<br/>IP allow/block]
@@ -218,8 +218,8 @@ flowchart LR
   D --> JUNK[Junk]
   D --> QUAR[Quarantine]
         </div>
-        <div class="mm-cap">Simplified EOP / Defender for Office 365 inbound filtering order. Safe Links rewrites URLs at time-of-click after delivery.</div>
-      </div>
+        <figcaption class="mm-cap">Simplified EOP / Defender for Office 365 inbound filtering order. Safe Links rewrites URLs at time-of-click after delivery.</figcaption>
+      </figure>
 
       <h3 id="threat-policies">Threat policies &amp; rules</h3>
       <div class="table-wrap">
@@ -393,15 +393,15 @@ flowchart LR
       <!-- ============================================================= -->
       <h2 id="mdca"><span class="num">3.4</span> Microsoft Defender for Cloud Apps</h2>
       <p>The <strong>CASB</strong> (Cloud Access Security Broker) — visibility &amp; control over SaaS apps, shadow IT, and data in the cloud. It works across four stages:</p>
-      <div class="mermaid-wrap">
+      <figure class="mermaid-wrap">
         <div class="mermaid">
 flowchart LR
   D[1 · Discover<br/>find shadow IT] --> S[2 · Sanction / Govern<br/>tag &amp; connect apps]
   S --> P[3 · Protect<br/>file policies · DLP · session control]
   P --> C[4 · Control &amp; respond<br/>alerts · governance actions]
         </div>
-        <div class="mm-cap">Defender for Cloud Apps lifecycle: discover → sanction → protect → control.</div>
-      </div>
+        <figcaption class="mm-cap">Defender for Cloud Apps lifecycle: discover → sanction → protect → control.</figcaption>
+      </figure>
       <div class="table-wrap">
         <table class="tbl t-red">
           <thead><tr><th>Connection method</th><th>Gives you</th></tr></thead>
